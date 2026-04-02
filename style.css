@@ -1,0 +1,313 @@
+:root {
+    --bg-color: #0f1014;
+    --card-bg: #1c1f26;
+    --text-main: #f9f9f9;
+    --text-sec: #9ca3af;
+    --primary: #e50914; /* Netflix Red */
+    --primary-hover: #b8070f;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: 'Cairo', 'Poppins', sans-serif;
+    direction: rtl;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background: rgba(15, 16, 20, 0.9);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.logo {
+    font-family: 'Poppins', sans-serif;
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.highlight {
+    color: var(--primary);
+}
+
+.search-box input {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 10px 20px;
+    border-radius: 50px;
+    color: white;
+    font-family: 'Cairo', sans-serif;
+    outline: none;
+    width: 300px;
+    transition: all 0.3s;
+}
+
+.search-box input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 15px rgba(229, 9, 20, 0.3);
+}
+
+.back-btn {
+    color: white;
+    text-decoration: none;
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+/* Hero Section */
+.hero {
+    height: 60vh;
+    min-height: 400px;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding: 50px;
+    background-size: cover;
+    background-position: center top;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, var(--bg-color) 0%, rgba(15,16,20,0) 100%);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 600px;
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    margin-bottom: 10px;
+    font-family: 'Poppins', sans-serif;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+}
+
+.hero-content p {
+    font-size: 16px;
+    color: var(--text-sec);
+    line-height: 1.6;
+    margin-bottom: 20px;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+}
+
+.hero-content .rating {
+    display: inline-block;
+    background: #f5c518; /* IMDB Yellow */
+    color: black;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-family: 'Poppins', sans-serif;
+    margin-bottom: 15px;
+}
+
+/* Grid */
+.movies-container {
+    padding: 40px 50px;
+    flex-grow: 1;
+}
+
+.movies-container h2 {
+    margin-bottom: 20px;
+    font-size: 24px;
+    border-right: 4px solid var(--primary);
+    padding-right: 15px;
+}
+
+.movies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 25px;
+}
+
+.movie-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.movie-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+}
+
+.movie-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+}
+
+.movie-info {
+    padding: 15px;
+}
+
+.movie-info h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-family: 'Poppins', sans-serif;
+    direction: ltr;
+    text-align: right;
+}
+
+.movie-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: var(--text-sec);
+}
+
+.movie-meta .card-rating {
+    color: #f5c518;
+    font-weight: bold;
+}
+
+/* Details Page */
+.details-hero {
+    height: 50vh;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+.details-hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, var(--bg-color) 0%, rgba(15,16,20,0.4) 100%);
+}
+
+.details-content {
+    display: flex;
+    gap: 40px;
+    padding: 0 50px;
+    margin-top: -150px;
+    position: relative;
+    z-index: 10;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 50px;
+}
+
+.details-poster img {
+    width: 300px;
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    border: 2px solid rgba(255,255,255,0.05);
+}
+
+.details-info {
+    padding-top: 150px;
+}
+
+.details-info h1 {
+    font-size: 42px;
+    font-family: 'Poppins', sans-serif;
+    direction: ltr;
+    text-align: right;
+    margin-bottom: 10px;
+}
+
+.tags {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.tag {
+    background: var(--card-bg);
+    padding: 5px 15px;
+    border-radius: 50px;
+    border: 1px solid rgba(255,255,255,0.1);
+    font-size: 14px;
+}
+
+.tag.rating-tag {
+    color: #f5c518;
+    border-color: #f5c518;
+    background: rgba(245, 197, 24, 0.1);
+}
+
+.details-info p {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #ccc;
+    font-family: 'Poppins', sans-serif;
+    direction: ltr;
+    text-align: right;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    color: var(--text-sec);
+    margin-top: auto;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+    .search-box input {
+        width: 100%;
+    }
+    .hero-content h1 { font-size: 32px; }
+    .details-content {
+        flex-direction: column;
+        align-items: center;
+        margin-top: -50px;
+        padding: 0 20px;
+    }
+    .details-info {
+        padding-top: 20px;
+        text-align: center;
+    }
+    .details-info h1, .details-info p {
+        text-align: center;
+    }
+    .tags { justify-content: center; flex-wrap: wrap; }
+}
